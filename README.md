@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# RunBurn
 
-# Run and deploy your AI Studio app
+Running and training log web application (React 19 + TypeScript + Vite + Express + Recharts) paired with deterministic Python training-analytics utilities (`tools/`).
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/2a64a564-bbb5-4ed3-82da-10cb45f91a0f
+- **Training volume & analytics**: React 19 + Recharts interface for tracking runs, mileage, and effort trends.
+- **Shoe rotation & mileage checks (`tools/shoe_mileage.py`)**: Distance validation and rotation threshold tracking.
+- **GPS, pace & burn checks (`tools/`)**: Standalone Python utilities (`burn.py`, `gps_check.py`, `pace_zones.py`, `weekly_volume.py`, `training_overdue_scan_2.py`, `training_summary_digest_1.py`) covered by `unittest`.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS 4, Recharts, Lucide icons, Motion.
+- **Server / AI**: Express 4, `@google/genai` (configure `GEMINI_API_KEY` via `.env.local` — never commit keys).
+- **Analytics tools**: Python 3 (`unittest`).
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run lint      # tsc --noEmit
+npm run dev       # Vite dev server on port 3000
+npm run build     # Production build
+```
+
+Run the Python utility tests (with `-B` to avoid writing `.pyc` files):
+
+```bash
+python3 -B -m unittest discover -s tests
+```
