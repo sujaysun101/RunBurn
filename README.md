@@ -28,3 +28,5 @@ Run the Python utility tests (with `-B` to avoid writing `.pyc` files):
 ```bash
 python3 -B -m unittest discover -s tests
 ```
+
+Included helpers: `tools/burn.py`, `tools/gps_check.py`, `tools/pace_zones.py`, `tools/shoe_mileage.py`, `tools/weekly_volume.py`, and `tools/workout_export.py` (formula-safe CSV export with calorie uncertainty ranges and GPS drift flags).
