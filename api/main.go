@@ -93,6 +93,7 @@ func writeJSON(w http.ResponseWriter, status int, payload any) {
 
 func newMux() *http.ServeMux {
 	mux := http.NewServeMux()
+	registerWebRoutes(mux)
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "service": "runburn-ci-api"})
 	})

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>RunBurn — Flakiness Report</title>
+<style>
+body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; background: #f6f4f0; color: #1a1a1a; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.stat { background: #fff; border: 1px solid #e5e1db; padding: 1rem; }
+.stat small { display: block; text-transform: uppercase; font-size: .72rem; color: #666; }
+.stat strong { font-size: 1.4rem; }
+.err { color: #d44d2b; }
+a { color: #1a1a1a; }
+</style></head>
+<body>
+  <p><a href="/">&larr; Back to RunBurn</a></p>
+  <h2>Flakiness Cost Report ({{.Runner}})</h2>
+  {{if .Error}}<p class="err">{{.Error}}</p>{{end}}
+  {{if .HasResult}}
+    <div class="grid">
+      <div class="stat"><small>Flakiness Rate</small><strong>{{printf "%.2f" .FlakyPct}}%</strong></div>
+      <div class="stat"><small>Wasted Minutes</small><strong>{{printf "%.2f" .WastedMin}} min</strong></div>
+      <div class="stat"><small>Wasted Spend</small><strong>${{printf "%.2f" .WastedUSD}}</strong></div>
+    </div>
+  {{end}}
+</body></html>

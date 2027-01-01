@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>RunBurn — Scan Result</title>
+<style>
+body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; background: #f6f4f0; color: #1a1a1a; }
+.finding { border-left: 3px solid #d44d2b; padding: .6rem .8rem; margin: .6rem 0; background: #fff; }
+.finding.medium { border-color: #a68b6a; }
+.ok { padding: .75rem; background: #eef6ee; border-left: 3px solid #2e7d32; }
+.err { color: #d44d2b; }
+a { color: #1a1a1a; }
+</style></head>
+<body>
+  <p><a href="/">&larr; Back to RunBurn</a></p>
+  <h2>Workflow Audit Result</h2>
+  {{if .Error}}<p class="err">{{.Error}}</p>{{end}}
+  {{if .HasResult}}
+    {{if .Findings}}
+      {{range .Findings}}
+        <div class="finding {{.Severity}}"><strong>[{{.Severity}}] {{.RuleID}}</strong><br/>{{.Message}}</div>
+      {{end}}
+    {{else}}
+      <div class="ok">No waste or risk findings detected.</div>
+    {{end}}
+  {{end}}
+</body></html>

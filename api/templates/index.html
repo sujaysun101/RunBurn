@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RunBurn — CI Waste Intelligence (Go + HTMX)</title>
+  <style>
+    :root { --bg: #f6f4f0; --card: #ffffff; --ink: #1a1a1a; --muted: #666; --accent: #d44d2b; --line: #e5e1db; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--line); background: var(--card); }
+    .brand { display: flex; align-items: center; gap: .6rem; font-family: Georgia, serif; font-style: italic; font-size: 1.4rem; }
+    .badge { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; background: var(--ink); color: #fff; font: 700 .75rem/1 sans-serif; font-style: normal; }
+    main { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); padding: 1.5rem; }
+    h1, h2 { margin: 0 0 .5rem; font-family: Georgia, serif; font-weight: 400; }
+    p.sub { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+    label { display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: .75rem 0 .25rem; color: var(--muted); }
+    textarea, input, select { width: 100%; border: 1px solid var(--line); padding: .55rem .7rem; font-family: ui-monospace, monospace; font-size: .85rem; background: #fff; color: var(--ink); }
+    textarea { min-height: 180px; resize: vertical; }
+    button { margin-top: 1rem; background: var(--ink); color: #fff; border: 0; padding: .65rem 1.2rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: var(--accent); }
+    .finding { border-left: 3px solid var(--accent); padding: .5rem .75rem; margin-top: .6rem; background: #faf8f5; font-size: .88rem; }
+    .finding.medium { border-color: #a68b6a; }
+    .ok { padding: .6rem .75rem; margin-top: .6rem; background: #eef6ee; border-left: 3px solid #2e7d32; font-size: .88rem; }
+    .err { color: var(--accent); font-size: .88rem; margin-top: .6rem; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: .75rem; }
+    .stat { border: 1px solid var(--line); padding: .65rem; background: #faf8f5; }
+    .stat small { display: block; font-size: .7rem; text-transform: uppercase; color: var(--muted); }
+    .stat strong { font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="badge">R</span> RunBurn</div>
+    <small style="color:var(--muted)">CI Waste Intelligence &middot; Go + HTML Template Frontend</small>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Workflow Cost Scanner</h2>
+      <p class="sub">Audit GitHub Actions YAML for caching gaps, missing timeouts, concurrency waste, and costly runners.</p>
+      <form method="post" action="/ui/scan">
+        <label for="yaml">Workflow YAML</label>
+        <textarea id="yaml" name="yaml" placeholder="on: [push]&#10;jobs:&#10;  test:&#10;    runs-on: macos-latest"></textarea>
+        <button type="submit">Run Audit</button>
+      </form>
+      <div id="scan-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Flakiness Cost Calculator</h2>
+      <p class="sub">Estimate wasted retry minutes and monthly spend using published GitHub Actions runner rates.</p>
+      <form method="post" action="/ui/flakiness">
+        <label for="runner">Runner</label>
+        <select id="runner" name="runner">
+          <option value="ubuntu-latest">ubuntu-latest ($0.008/min)</option>
+          <option value="ubuntu-4-core">ubuntu-4-core ($0.016/min)</option>
+          <option value="windows-latest">windows-latest ($0.016/min)</option>
+          <option value="macos-latest">macos-latest ($0.080/min)</option>
+        </select>
+        <label for="total_runs">Total Runs</label>
+        <input id="total_runs" name="total_runs" type="number" min="1" value="200" required />
+        <label for="flaky_runs">Retried-to-Pass (Flaky) Runs</label>
+        <input id="flaky_runs" name="flaky_runs" type="number" min="0" value="25" required />
+        <label for="avg_min">Average Minutes per Run</label>
+        <input id="avg_min" name="avg_min" type="number" step="0.1" min="0.1" value="8.5" required />
+        <button type="submit">Calculate Waste</button>
+      </form>
+      <div id="flakiness-result"></div>
+    </section>
+  </main>
+</body>
+</html>
